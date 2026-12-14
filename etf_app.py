@@ -13,7 +13,7 @@ DEFAULTS = ["URTH", "IYG", "IXC", "IXN", "SCHD"]
 TRADING_DAYS = 252
 
 REGIMES = {
-    "Post-COVID Inflation Shock (Hiking)": {
+    "Post-COVID Inflation Shock (Hiking) (Mar 2022 – Jul 2023)": {
         "start": dt.date(2022, 3, 17),
         "end": dt.date(2023, 7, 26),
         "detail": "0.25% → 5.25–5.50% · 525 bps of hikes in 16 months (four 75 bps hikes in 2022).",
@@ -23,7 +23,7 @@ REGIMES = {
         "end": dt.date(2025, 12, 10),
         "detail": "5.50% → 3.50–3.75% · Six cuts (starting with 50 bps in Sep 2024) before stalling.",
     },
-    "Global Momentum & Crowding Unwind": {
+    "Global Momentum & Crowding Unwind (Sep 2024 – Mar 2025)": {
         "start": dt.date(2024, 9, 1),
         "end": dt.date(2025, 3, 31),
         "detail": "Sep 2024 – Mar 2025 · Crowded long AI, defense, and momentum unwinds across U.S. & EM.",
