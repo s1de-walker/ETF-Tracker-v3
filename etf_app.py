@@ -73,11 +73,13 @@ with c3:
     ) / 100
 
 today = dt.date.today()
-preset = st.selectbox(
-    "Preset window",
-    options=["YTD", "1Y", "2Y", "5Y", "Custom"],
-    index=2,  # defaults to 2Y
-)
+preset_col, _ = st.columns([1, 3])  # ~25% width on desktop
+with preset_col:
+    preset = st.selectbox(
+        "Preset window",
+        options=["YTD", "1Y", "2Y", "5Y", "Custom"],
+        index=2,
+    )
 
 if preset == "YTD":
     start = dt.date(today.year, 1, 1)
