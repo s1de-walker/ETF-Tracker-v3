@@ -49,6 +49,11 @@ REGIMES = {
         "end": dt.date(2020, 4, 30),
         "detail": "150 bps cut in two weeks, corporate bond buying, and massive balance sheet expansion.",
     },
+    "Yen Carry Trade Unwind (Jul 2024 - Aug 2024)": {
+        "start": dt.date(2024, 7, 1),
+        "end": dt.date(2024, 8, 30),
+        "detail": "Surprise Bank of Japan rate hike forced rapid liquidation of yen-funded global risk positions.",
+    },
 }
 
 ETF_GROUPS = {
