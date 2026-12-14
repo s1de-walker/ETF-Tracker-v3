@@ -80,17 +80,6 @@ st.session_state.setdefault("custom_start", today - dt.timedelta(days=365 * 2))
 st.session_state.setdefault("custom_end", today)
 
 rf_col, _ = st.columns([1, 3])
-with rf_col:
-    rf = (
-        st.number_input(
-            "Risk-free rate (annual, %)",
-            value=0.0,
-            step=0.25,
-            format="%.2f",
-            key="rf_pct",
-        )
-        / 100
-    )
 
 mode_col, _ = st.columns([1, 3])
 with mode_col:
@@ -139,6 +128,18 @@ else:
             max_value=today,
             key="custom_end",
         )
+
+with rf_col:
+    rf = (
+        st.number_input(
+            "Risk-free rate (annual, %)",
+            value=0.0,
+            step=0.25,
+            format="%.2f",
+            key="rf_pct",
+        )
+        / 100
+    )
 
 
 selected = st.multiselect("ETFs", ETFS, default=DEFAULTS)
