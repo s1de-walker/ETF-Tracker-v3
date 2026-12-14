@@ -39,6 +39,11 @@ REGIMES = {
         "end": dt.date(2022, 3, 31),
         "detail": "Russia–Ukraine War shocks and relief",
     },
+    "2026 U.S.–Israel–Iran War & Strait of Hormuz Crisis (Feb 2026 - Oct 2026)": {
+        "start": dt.date(2026, 2, 1),
+        "end": dt.date(2026, 10, 31),
+        "detail": "Initial Strikes & Strait Closure Shock, Ceasefire Collapse, Second Oil Peak & Fed Re-Tightening.",
+    },
 }
 
 ETF_GROUPS = {
