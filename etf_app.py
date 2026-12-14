@@ -79,9 +79,12 @@ today = dt.date.today()
 st.session_state.setdefault("custom_start", today - dt.timedelta(days=365 * 2))
 st.session_state.setdefault("custom_end", today)
 
-rf_col, _ = st.columns([1, 3])
+
 
 mode_col, _ = st.columns([1, 3])
+rf_col, _ = st.columns([1, 3])
+
+
 with mode_col:
     mode = st.selectbox(
         "Date mode",
