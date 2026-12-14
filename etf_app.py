@@ -96,27 +96,6 @@ def max_drawdown(returns: pd.Series) -> float:
     return (wealth / wealth.cummax() - 1).min()
 
 
-def compute_stats(prices: pd.DataFrame, rf: float) -> pd.DataFrame:
-    rets = prices.pct_change().dropna()
-    n_years = (prices.index[-1] - prices.index[0]).days / 365.25
-
-    total = prices.iloc[-1] / prices.iloc[0] - 1
-    ann_ret = (1 + total) ** (1 / n_years) - 1
-    ann_vol = rets.std() * np.sqrt(TRADING_DAYS)
-    sharpe = (ann_ret - rf) / ann_vol
-    mdd = rets.apply(max_drawdown)
-
-    return pd.DataFrame(
-        {
-            "Return (period)": total,
-            "Annualized Return": ann_ret,
-            "Annualized Volatility": ann_vol,
-            "Sharpe Ratio": sharpe,
-            "Max Drawdown": mdd,
-        }
-    )
-
-
 # ---------------- UI ----------------
 st.title("ETF Analysis")
 
@@ -243,7 +222,7 @@ if missing:
     prices = prices.drop(columns=missing, errors="ignore")
 
 # Keep each ETF's full available history inside [start, end]
-prices = raw_prices.dropna(how="all")
+prices = prices.dropna(how="all")
 if len(prices) < 2:
     st.error("Not enough price data for the selected ETFs and dates.")
     st.stop()
