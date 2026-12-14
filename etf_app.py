@@ -13,12 +13,12 @@ DEFAULTS = ["URTH", "IYG", "IXC", "IXN", "SCHD"]
 TRADING_DAYS = 252
 
 REGIMES = {
-    "Post-COVID Inflation Shock (Hiking) (Mar 2022 – Jul 2023)": {
+    "FED: Post-COVID Inflation Shock (Hiking) (Mar 2022 – Jul 2023)": {
         "start": dt.date(2022, 3, 17),
         "end": dt.date(2023, 7, 26),
         "detail": "0.25% → 5.25–5.50% · 525 bps of hikes in 16 months (four 75 bps hikes in 2022).",
     },
-    "2024–2025 Easing Pivot": {
+    "FED: 2024–2025 Easing Pivot": {
         "start": dt.date(2024, 9, 18),
         "end": dt.date(2025, 12, 10),
         "detail": "5.50% → 3.50–3.75% · Six cuts (starting with 50 bps in Sep 2024) before stalling.",
@@ -111,13 +111,20 @@ with mode_col:
         key="date_mode",
     )
 
+sorted_regime_keys = sorted(REGIMES.keys(), key=lambda k: REGIMES[k]["start"])
+
 if mode == "Market Regime":
     regime_col, _ = st.columns([2, 2])
     with regime_col:
-        regime = st.selectbox("Market regime", options=list(REGIMES.keys()), key="regime_select")
+        regime = st.selectbox(
+            "Market regime",
+            options=sorted_regime_keys,
+            key="regime_select",
+        )
     info = REGIMES[regime]
     start, end = info["start"], info["end"]
     st.caption(f"{start:%d %b %Y} → {end:%d %b %Y} · {info['detail']}")
+    
 elif mode == "Lookback Preset":
     preset_col, _ = st.columns([1, 3])
     with preset_col:
