@@ -12,6 +12,7 @@ ETFS = ["URTH", "SPY", "QQQ", "SCHD", "XMAG", "IXN", "IXC", "VYMI", "IYG", "JXI"
 DEFAULTS = ["URTH", "IYG", "IXC", "IXN", "SCHD"]
 TRADING_DAYS = 252
 
+# date(yyyy, mm, dd)
 REGIMES = {
     "FED: Post-COVID Inflation Shock (Hiking) (Mar 2022 – Jul 2023)": {
         "start": dt.date(2022, 3, 17),
@@ -27,6 +28,11 @@ REGIMES = {
         "start": dt.date(2024, 9, 1),
         "end": dt.date(2025, 3, 31),
         "detail": "Sep 2024 – Mar 2025 · Crowded long AI, defense, and momentum unwinds across U.S. & EM.",
+    },
+    "Volmageddon & Q4 QT Sell-Off (Jan 2018 - Dec 2018)": {
+        "start": dt.date(2018, 1, 1),
+        "end": dt.date(2018, 12, 31),
+        "detail": "Feb 2018 inverse-VIX ETN blowup, U.S.–China tariff escalation, and Fed balance sheet runoff.",
     },
 }
 
