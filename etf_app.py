@@ -343,6 +343,7 @@ st.dataframe(
             "Max Drawdown": "{:.1%}",
             "52W High": "{:.0f}",
             "% From 52W High": "{:.1%}",
+            "52W Low": "{:.0f}",
             "% Above 52W Low": "{:.1%}",
         }
     ),
