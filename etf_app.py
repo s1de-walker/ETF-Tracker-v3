@@ -34,6 +34,11 @@ REGIMES = {
         "end": dt.date(2018, 12, 31),
         "detail": "Feb 2018 inverse-VIX ETN blowup, U.S.–China tariff escalation, and Fed balance sheet runoff.",
     },
+    "Russia–Ukraine War - Initial Invasion Shock & Relief Rally (Feb 2022 - Mar 2022)": {
+        "start": dt.date(2022, 2, 1),
+        "end": dt.date(2022, 3, 31),
+        "detail": "Russia–Ukraine War shocks and relief",
+    },
 }
 
 ETF_GROUPS = {
