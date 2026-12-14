@@ -75,65 +75,48 @@ def compute_stats(prices: pd.DataFrame, rf: float) -> pd.DataFrame:
 # ---------------- UI ----------------
 st.title("ETF Analysis")
 
-c1, c2, c3 = st.columns([1, 1, 1])
-with c1:
-    start = st.date_input(
-        "Start date",
-        value=dt.date.today() - dt.timedelta(days=365 * 2),
-        max_value=dt.date.today(),
-    )
-with c2:
-    end = st.date_input("End date", value=dt.date.today(), max_value=dt.date.today())
-with c3:
-    rf = st.number_input(
-        "Risk-free rate (annual, %)", value=0.0, step=0.25, format="%.2f"
-    ) / 100
-
 today = dt.date.today()
-preset_col, _ = st.columns([1, 3])  # ~25% width on desktop
-with preset_col:
-    preset = st.selectbox(
-        "Preset window",
-        options=["YTD", "1Y", "2Y", "5Y", "Custom"],
-        index=2,
+st.session_state.setdefault("custom_start", today - dt.timedelta(days=365 * 2))
+st.session_state.setdefault("custom_end", today)
+
+rf_col, _ = st.columns([1, 3])
+with rf_col:
+    rf = (
+        st.number_input(
+            "Risk-free rate (annual, %)",
+            value=0.0,
+            step=0.25,
+            format="%.2f",
+            key="rf_pct",
+        )
+        / 100
     )
 
-if preset == "YTD":
-    start = dt.date(today.year, 1, 1)
-    end = today
-elif preset == "1Y":
-    start = today - dt.timedelta(days=365)
-    end = today
-elif preset == "2Y":
-    start = today - dt.timedelta(days=365 * 2)
-    end = today
-elif preset == "5Y":
-    start = today - dt.timedelta(days=365 * 5)
-    end = today
-else:
-    c1, c2 = st.columns(2)
-    with c1:
-        start = st.date_input("Start date", value=today - dt.timedelta(days=365 * 2), max_value=today)
-    with c2:
-        end = st.date_input("End date", value=today, max_value=today)
-
-
-
-selected = st.multiselect("ETFs", ETFS, default=DEFAULTS)
-
-mode = st.selectbox("Date mode", options=["Lookback Preset", "Market Regime", "Custom"], index=0)
+mode_col, _ = st.columns([1, 3])
+with mode_col:
+    mode = st.selectbox(
+        "Date mode",
+        options=["Lookback Preset", "Market Regime", "Custom"],
+        index=0,
+        key="date_mode",
+    )
 
 if mode == "Market Regime":
     regime_col, _ = st.columns([2, 2])
     with regime_col:
-        regime = st.selectbox("Market regime", options=list(REGIMES.keys()))
+        regime = st.selectbox("Market regime", options=list(REGIMES.keys()), key="regime_select")
     info = REGIMES[regime]
     start, end = info["start"], info["end"]
     st.caption(f"{start:%d %b %Y} → {end:%d %b %Y} · {info['detail']}")
 elif mode == "Lookback Preset":
     preset_col, _ = st.columns([1, 3])
     with preset_col:
-        preset = st.selectbox("Preset window", options=["YTD", "1Y", "2Y", "5Y"], index=2)
+        preset = st.selectbox(
+            "Preset window",
+            options=["YTD", "1Y", "2Y", "5Y"],
+            index=2,
+            key="preset_select",
+        )
     if preset == "YTD":
         start, end = dt.date(today.year, 1, 1), today
     elif preset == "1Y":
@@ -143,12 +126,22 @@ elif mode == "Lookback Preset":
     else:
         start, end = today - dt.timedelta(days=365 * 5), today
 else:
-    c1, c2 = st.columns(2)
+    c1, c2, _ = st.columns([1, 1, 2])
     with c1:
-        start = st.date_input("Start date", value=today - dt.timedelta(days=365 * 2), max_value=today)
+        start = st.date_input(
+            "Start date",
+            max_value=today,
+            key="custom_start",
+        )
     with c2:
-        end = st.date_input("End date", value=today, max_value=today)
+        end = st.date_input(
+            "End date",
+            max_value=today,
+            key="custom_end",
+        )
 
+
+selected = st.multiselect("ETFs", ETFS, default=DEFAULTS)
 
 
 if start >= end:
