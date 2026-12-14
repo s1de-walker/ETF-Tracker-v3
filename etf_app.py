@@ -12,6 +12,23 @@ ETFS = ["URTH", "SPY", "QQQ", "SCHD", "XMAG", "IXN", "IXC", "VYMI", "IYG", "JXI"
 DEFAULTS = ["URTH", "IYG", "IXC", "IXN", "SCHD"]
 TRADING_DAYS = 252
 
+REGIMES = {
+    "Post-COVID Inflation Shock (Hiking)": {
+        "start": dt.date(2022, 3, 17),
+        "end": dt.date(2023, 7, 26),
+        "detail": "0.25% → 5.25–5.50% · 525 bps of hikes in 16 months (four 75 bps hikes in 2022).",
+    },
+    "2024–2025 Easing Pivot": {
+        "start": dt.date(2024, 9, 18),
+        "end": dt.date(2025, 12, 10),
+        "detail": "5.50% → 3.50–3.75% · Six cuts (starting with 50 bps in Sep 2024) before stalling.",
+    },
+    "Global Momentum & Crowding Unwind": {
+        "start": dt.date(2024, 9, 1),
+        "end": dt.date(2025, 3, 31),
+        "detail": "Sep 2024 – Mar 2025 · Crowded long AI, defense, and momentum unwinds across U.S. & EM.",
+    },
+}
 
 @st.cache_data(show_spinner="Downloading prices...", ttl=3600)
 def load_prices(tickers: tuple, start: dt.date, end: dt.date) -> pd.DataFrame:
@@ -100,7 +117,39 @@ else:
     with c2:
         end = st.date_input("End date", value=today, max_value=today)
 
+
+
 selected = st.multiselect("ETFs", ETFS, default=DEFAULTS)
+
+mode = st.selectbox("Date mode", options=["Lookback Preset", "Market Regime", "Custom"], index=0)
+
+if mode == "Market Regime":
+    regime_col, _ = st.columns([2, 2])
+    with regime_col:
+        regime = st.selectbox("Market regime", options=list(REGIMES.keys()))
+    info = REGIMES[regime]
+    start, end = info["start"], info["end"]
+    st.caption(f"{start:%d %b %Y} → {end:%d %b %Y} · {info['detail']}")
+elif mode == "Lookback Preset":
+    preset_col, _ = st.columns([1, 3])
+    with preset_col:
+        preset = st.selectbox("Preset window", options=["YTD", "1Y", "2Y", "5Y"], index=2)
+    if preset == "YTD":
+        start, end = dt.date(today.year, 1, 1), today
+    elif preset == "1Y":
+        start, end = today - dt.timedelta(days=365), today
+    elif preset == "2Y":
+        start, end = today - dt.timedelta(days=365 * 2), today
+    else:
+        start, end = today - dt.timedelta(days=365 * 5), today
+else:
+    c1, c2 = st.columns(2)
+    with c1:
+        start = st.date_input("Start date", value=today - dt.timedelta(days=365 * 2), max_value=today)
+    with c2:
+        end = st.date_input("End date", value=today, max_value=today)
+
+
 
 if start >= end:
     st.error("Start date must be before end date.")
