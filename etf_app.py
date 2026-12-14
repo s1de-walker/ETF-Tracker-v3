@@ -44,6 +44,11 @@ REGIMES = {
         "end": dt.date(2026, 10, 31),
         "detail": "Initial Strikes & Strait Closure Shock, Ceasefire Collapse, Second Oil Peak & Fed Re-Tightening.",
     },
+    "COVID Emergency Cuts & Unlimited QE (Mar 2020 - Apr 2020)": {
+        "start": dt.date(2020, 3, 1),
+        "end": dt.date(2020, 4, 31),
+        "detail": "150 bps cut in two weeks, corporate bond buying, and massive balance sheet expansion.",
+    },
 }
 
 ETF_GROUPS = {
