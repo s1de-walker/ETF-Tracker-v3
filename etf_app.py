@@ -336,15 +336,15 @@ st.subheader("Performance summary")
 st.dataframe(
     stats.style.format(
         {
-            "Return (period)": "{:.1%}",
-            "Annualized Return": "{:.1%}",
-            "Annualized Volatility": "{:.1%}",
-            "Sharpe Ratio": "{:.2f}",
-            "Max Drawdown": "{:.1%}",
+            "Return (period)": "{:.0%}",
+            "Annualized Return": "{:.0%}",
+            "Annualized Volatility": "{:.0%}",
+            "Sharpe Ratio": "{:.1f}",
+            "Max Drawdown": "{:.0%}",
             "52W High": "{:.0f}",
-            "% From 52W High": "{:.1%}",
+            "% From 52W High": "{:.0%}",
             "52W Low": "{:.0f}",
-            "% Above 52W Low": "{:.1%}",
+            "% Above 52W Low": "{:.0%}",
         }
     ),
     width="stretch",
