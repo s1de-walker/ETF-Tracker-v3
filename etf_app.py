@@ -72,6 +72,32 @@ with c3:
         "Risk-free rate (annual, %)", value=0.0, step=0.25, format="%.2f"
     ) / 100
 
+today = dt.date.today()
+preset = st.selectbox(
+    "Preset window",
+    options=["YTD", "1Y", "2Y", "5Y", "Custom"],
+    index=2,  # defaults to 2Y
+)
+
+if preset == "YTD":
+    start = dt.date(today.year, 1, 1)
+    end = today
+elif preset == "1Y":
+    start = today - dt.timedelta(days=365)
+    end = today
+elif preset == "2Y":
+    start = today - dt.timedelta(days=365 * 2)
+    end = today
+elif preset == "5Y":
+    start = today - dt.timedelta(days=365 * 5)
+    end = today
+else:
+    c1, c2 = st.columns(2)
+    with c1:
+        start = st.date_input("Start date", value=today - dt.timedelta(days=365 * 2), max_value=today)
+    with c2:
+        end = st.date_input("End date", value=today, max_value=today)
+
 selected = st.multiselect("ETFs", ETFS, default=DEFAULTS)
 
 if start >= end:
