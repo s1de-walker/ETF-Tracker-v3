@@ -341,7 +341,7 @@ st.dataframe(
             "Annualized Volatility": "{:.1%}",
             "Sharpe Ratio": "{:.2f}",
             "Max Drawdown": "{:.1%}",
-            "52W High": "{:.0}",
+            "52W High": "{:.0f}",
             "% From 52W High": "{:.1%}",
             "% Above 52W Low": "{:.1%}",
         }
