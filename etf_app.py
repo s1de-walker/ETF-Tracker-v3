@@ -82,7 +82,6 @@ st.session_state.setdefault("custom_end", today)
 
 
 mode_col, _ = st.columns([1, 3])
-rf_col, _ = st.columns([1, 3])
 
 
 with mode_col:
@@ -131,6 +130,8 @@ else:
             max_value=today,
             key="custom_end",
         )
+
+rf_col, _ = st.columns([1, 3])
 
 with rf_col:
     rf = (
