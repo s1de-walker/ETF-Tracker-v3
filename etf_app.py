@@ -242,40 +242,69 @@ if missing:
     st.warning(f"No data for: {', '.join(missing)} in this period.")
     prices = prices.drop(columns=missing, errors="ignore")
 
-# Align on the common window so all ETFs share the same start (fair comparison)
-prices = prices.dropna()
+# Keep each ETF's full available history inside [start, end]
+prices = raw_prices.dropna(how="all")
 if len(prices) < 2:
-    st.error("Not enough overlapping data for the selected ETFs and dates.")
+    st.error("Not enough price data for the selected ETFs and dates.")
     st.stop()
 
 st.caption(
-    f"Adjusted close prices · common window: "
+    f"Adjusted close prices · requested window: "
     f"{prices.index[0]:%d %b %Y} → {prices.index[-1]:%d %b %Y} "
-    f"({len(prices)} trading days)"
+    f"(each ETF starts from its first available date in this range)"
 )
 
-# ---------------- Cumulative returns chart ----------------
-cum = prices / prices.iloc[0] - 1
 
+def compute_stats_per_etf(prices_df: pd.DataFrame, rf: float) -> pd.DataFrame:
+    rows = {}
+    for col in prices_df.columns:
+        s = prices_df[col].dropna()
+        if len(s) < 2:
+            continue
+        rets = s.pct_change().dropna()
+        n_years = (s.index[-1] - s.index[0]).days / 365.25
+        total = s.iloc[-1] / s.iloc[0] - 1
+        ann_ret = (1 + total) ** (1 / n_years) - 1 if n_years > 0 else np.nan
+        ann_vol = rets.std() * np.sqrt(TRADING_DAYS)
+        sharpe = (ann_ret - rf) / ann_vol if ann_vol > 0 else np.nan
+        mdd = max_drawdown(rets) if not rets.empty else np.nan
+
+        rows[col] = {
+            "Start Date": s.index[0].date(),
+            "Return (period)": total,
+            "Annualized Return": ann_ret,
+            "Annualized Volatility": ann_vol,
+            "Sharpe Ratio": sharpe,
+            "Max Drawdown": mdd,
+        }
+    return pd.DataFrame.from_dict(rows, orient="index")
+
+
+# ---------------- Cumulative returns chart ----------------
 fig = go.Figure()
-for col in cum.columns:
+for col in prices.columns:
+    s = prices[col].dropna()
+    if s.empty:
+        continue
+    cum_s = s / s.iloc[0] - 1
     fig.add_trace(
         go.Scatter(
-            x=cum.index,
-            y=cum[col],
+            x=cum_s.index,
+            y=cum_s,
             mode="lines",
             name=col,
             line=dict(width=1.8),
             hovertemplate="%{y:.1%}",
         )
     )
+
 fig.update_layout(
     template="simple_white",
     height=420,
     margin=dict(l=0, r=0, t=10, b=0),
     hovermode="x unified",
     legend=dict(orientation="h", y=1.08, x=0),
-    xaxis=dict(showgrid=False, title=None),
+    xaxis=dict(showgrid=False, title=None, range=[start, end]),
     yaxis=dict(
         showgrid=True,
         gridcolor="rgba(128,128,128,0.15)",
@@ -285,10 +314,10 @@ fig.update_layout(
         zerolinecolor="rgba(128,128,128,0.4)",
     ),
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # ---------------- Stats table ----------------
-stats = compute_stats(prices, rf)
+stats = compute_stats_per_etf(prices, rf)
 
 st.subheader("Performance summary")
 st.dataframe(
@@ -301,5 +330,5 @@ st.dataframe(
             "Max Drawdown": "{:.1%}",
         }
     ),
-    use_container_width=True,
+    width="stretch",
 )
