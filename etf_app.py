@@ -90,6 +90,37 @@ def load_prices(tickers: tuple, start: dt.date, end: dt.date) -> pd.DataFrame:
         close = close.to_frame(tickers[0])
     return close.sort_index()
 
+def load_52w_extrema(tickers: tuple, as_of: dt.date) -> pd.DataFrame:
+    lookback_start = as_of - dt.timedelta(days=370)
+    data = yf.download(
+        list(tickers),
+        start=lookback_start,
+        end=as_of + dt.timedelta(days=1),
+        auto_adjust=True,
+        progress=False,
+    )
+    close = data["Close"]
+    if isinstance(close, pd.Series):
+        close = close.to_frame(tickers[0])
+    close = close.sort_index()
+
+    out = {}
+    for t in tickers:
+        if t not in close.columns:
+            continue
+        s = close[t].dropna().tail(TRADING_DAYS)
+        if s.empty:
+            continue
+        last_px = s.iloc[-1]
+        hi_52w = s.max()
+        lo_52w = s.min()
+        out[t] = {
+            "52W High": hi_52w,
+            "% From 52W High": last_px / hi_52w - 1,
+            "52W Low": lo_52w,
+            "% Above 52W Low": last_px / lo_52w - 1,
+        }
+    return pd.DataFrame.from_dict(out, orient="index")
 
 def max_drawdown(returns: pd.Series) -> float:
     wealth = (1 + returns).cumprod()
@@ -298,6 +329,9 @@ st.plotly_chart(fig, width="stretch")
 # ---------------- Stats table ----------------
 stats = compute_stats_per_etf(prices, rf)
 
+extrema_52w = load_52w_extrema(tuple(stats.index), end)
+stats = stats.join(extrema_52w)
+
 st.subheader("Performance summary")
 st.dataframe(
     stats.style.format(
@@ -307,7 +341,12 @@ st.dataframe(
             "Annualized Volatility": "{:.1%}",
             "Sharpe Ratio": "{:.2f}",
             "Max Drawdown": "{:.1%}",
+            "52W High": "{:.2f}",
+            "% From 52W High": "{:.1%}",
+            "52W Low": "{:.2f}",
+            "% Above 52W Low": "{:.1%}",
         }
     ),
     width="stretch",
 )
+
