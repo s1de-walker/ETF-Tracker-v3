@@ -30,6 +30,25 @@ REGIMES = {
     },
 }
 
+ETF_GROUPS = {
+    "Custom": [],
+    "Sector": ["IYG", "XLK", "IXN", "IXC", "XLV", "XLP", "XLI", "XLB", "XME", "JXI"],
+    "Factor": ["MTUM", "QUAL", "VLUE", "VUG", "USMV", "SCHD", "VYMI", "RSP"],
+    "Thematics": ["UFOX", "QTUM", "CIBR", "BOTZ", "REMX"],
+    "Global Financial Markets": [
+        "URTH", "VGK", "EWJ", "EEM", "FXI", "INDA", "GLD", "TLT", "LQD", "USO", "DBC", "ETHB"
+    ],
+    "Indian Sectors": [
+        "BANKBEES.NS", "PVTBANIETF.NS", "TECH.NS", "HEALTHIETF.NS", "OILIETF.NS",
+        "CONSUMBEES.NS", "INFRA.NS", "AUTOBEES.NS", "METALIETF.NS", "MOREALTY.NS", "GROWPOWER.NS"
+    ],
+    "Indian Factors": [
+        "MOMOMENTUM.NS", "NIFTYQLITY.NS", "VAL30IETF.NS", "LOWVOLIETF.NS", "DIVOPPBEES.NS", "EQUAL50ADD.NS"
+    ],
+}
+
+ALL_ETFS = sorted({t for tickers in ETF_GROUPS.values() for t in tickers})
+
 @st.cache_data(show_spinner="Downloading prices...", ttl=3600)
 def load_prices(tickers: tuple, start: dt.date, end: dt.date) -> pd.DataFrame:
     # auto_adjust=True -> "Close" is the split/dividend adjusted close
@@ -146,7 +165,35 @@ with rf_col:
     )
 
 
-selected = st.multiselect("ETFs", ETFS, default=DEFAULTS)
+st.session_state.setdefault("selected_etfs", DEFAULTS)
+
+
+def apply_etf_group():
+    group = st.session_state["etf_group_select"]
+    if group != "Custom":
+        st.session_state["selected_etfs"] = ETF_GROUPS[group]
+
+
+def mark_etfs_custom():
+    st.session_state["etf_group_select"] = "Custom"
+
+
+group_col, _ = st.columns([1.5, 2.5])
+with group_col:
+    st.selectbox(
+        "ETF basket",
+        options=list(ETF_GROUPS.keys()),
+        index=0,
+        key="etf_group_select",
+        on_change=apply_etf_group,
+    )
+
+selected = st.multiselect(
+    "ETFs",
+    options=ALL_ETFS,
+    key="selected_etfs",
+    on_change=mark_etfs_custom,
+)
 
 
 if start >= end:
