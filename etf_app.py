@@ -46,7 +46,7 @@ REGIMES = {
     },
     "COVID Emergency Cuts & Unlimited QE (Mar 2020 - Apr 2020)": {
         "start": dt.date(2020, 3, 1),
-        "end": dt.date(2020, 4, 31),
+        "end": dt.date(2020, 4, 30,
         "detail": "150 bps cut in two weeks, corporate bond buying, and massive balance sheet expansion.",
     },
 }
