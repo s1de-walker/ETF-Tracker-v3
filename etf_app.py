@@ -8,8 +8,8 @@ import yfinance as yf
 
 st.set_page_config(page_title="ETF Analysis", layout="wide")
 
-ETFS = ["URTH", "SPY", "QQQ", "SCHD", "XMAG", "IXN", "IXC", "VYMI", "IYG", "JXI"]
-DEFAULTS = ["URTH", "IYG", "IXC", "IXN", "SCHD"]
+ETFS = ["URTH", "SPY", "QQQ", "SCHD", "XMAG", "IXN", "IXC", "VYMI", "IYG", "JXI", "EQWL", "IXJ", "QQQE", "BOTZ", "UFOX", "FGDL"]
+DEFAULTS = ["URTH", "EQWL", "IYG", "IXC", "IXUS", "SCHD"]
 TRADING_DAYS = 252
 
 # date(yyyy, mm, dd)
