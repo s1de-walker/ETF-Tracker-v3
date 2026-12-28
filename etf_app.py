@@ -58,11 +58,11 @@ REGIMES = {
 
 ETF_GROUPS = {
     "Custom": [],
-    "Sector": ["IYG", "XLK", "IXN", "IXC", "XLV", "XLP", "XLI", "XLB", "XME", "JXI"],
+    "Sector": ["IYG", "XLK", "IXN", "IXC", "XLV", "XLP", "XLI", "XLB", "XME", "JXI", "IXJ"],
     "Factor": ["MTUM", "QUAL", "VLUE", "VUG", "USMV", "SCHD", "VYMI", "RSP"],
     "Thematics": ["UFOX", "QTUM", "CIBR", "BOTZ", "REMX"],
     "Global Financial Markets": [
-        "URTH", "VGK", "EWJ", "EEM", "FXI", "INDA", "GLD", "TLT", "LQD", "USO", "DBC", "ETHB"
+        "URTH", "IXUS", "EQWL", "VGK", "EWJ", "EEM", "FXI", "INDA", "GLD", "TLT", "LQD", "USO", "DBC", "ETHB"
     ],
     "Indian Sectors": [
         "BANKBEES.NS", "PVTBANIETF.NS", "TECH.NS", "HEALTHIETF.NS", "OILIETF.NS",
